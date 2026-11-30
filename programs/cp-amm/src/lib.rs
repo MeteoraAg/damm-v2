@@ -140,7 +140,7 @@ pub mod cp_amm {
         instructions::handle_fund_reward(ctx, reward_index, amount, carry_forward)
     }
 
-    #[access_control(check_circuit_breaker(&ctx.accounts.event_authority, ActionGroup::ClaimReward))]
+    #[access_control(check_circuit_breaker(&ctx.accounts.event_authority, ActionGroup::RewardManagement))]
     pub fn withdraw_ineligible_reward(
         ctx: Context<WithdrawIneligibleRewardCtx>,
         reward_index: u8,

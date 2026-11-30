@@ -630,12 +630,6 @@ describe("Circuit breaker", () => {
       },
       {
         group: ActionGroup.ClaimReward,
-        name: "withdraw_ineligible_reward",
-        call: () =>
-          withdrawIneligibleReward(svm, { index: 0, pool, funder: creator }),
-      },
-      {
-        group: ActionGroup.ClaimReward,
         name: "withdraw_dead_liquidity_reward",
         call: () =>
           withdrawDeadLiquidityReward(svm, { index: 0, pool, funder: creator }),
@@ -757,6 +751,12 @@ describe("Circuit breaker", () => {
             newDuration: new BN(2 * 24 * 60 * 60),
           }),
         succeeds: true,
+      },
+      {
+        group: ActionGroup.RewardManagement,
+        name: "withdraw_ineligible_reward",
+        call: () =>
+          withdrawIneligibleReward(svm, { index: 0, pool, funder: creator }),
       },
       {
         group: ActionGroup.CreatePool,

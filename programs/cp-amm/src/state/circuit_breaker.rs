@@ -24,12 +24,13 @@ pub enum ActionGroup {
     RemoveLiquidity,
     /// `claim_position_fee`, `claim_protocol_fee2`
     ClaimFee,
-    /// `claim_reward`, `withdraw_ineligible_reward`, `withdraw_dead_liquidity_reward`
+    /// `claim_reward`, `withdraw_dead_liquidity_reward`
     ClaimReward,
     /// `close_position`, `lock_position`, `lock_inner_position`, `permanent_lock_position`,
     /// `refresh_vesting`, `split_position`, `split_position2`, `update_delegate_permission`
     PositionManagement,
-    /// `initialize_reward`, `fund_reward`, `update_reward_funder`, `update_reward_duration`
+    /// `initialize_reward`, `fund_reward`, `update_reward_funder`, `update_reward_duration`,
+    /// `withdraw_ineligible_reward`
     RewardManagement,
     /// `initialize_pool`, `initialize_pool_with_dynamic_config`, `initialize_customizable_pool`
     CreatePool,

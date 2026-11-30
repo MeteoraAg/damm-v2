@@ -102,10 +102,6 @@ const EXPECTED_CHECKS: &[(&str, Check)] = &[
     ),
     ("claim_reward", Check::EventAuthority("ClaimReward")),
     (
-        "withdraw_ineligible_reward",
-        Check::EventAuthority("ClaimReward"),
-    ),
-    (
         "withdraw_dead_liquidity_reward",
         Check::EventAuthority("ClaimReward"),
     ),
@@ -149,6 +145,10 @@ const EXPECTED_CHECKS: &[(&str, Check)] = &[
     ),
     (
         "update_reward_duration",
+        Check::EventAuthority("RewardManagement"),
+    ),
+    (
+        "withdraw_ineligible_reward",
         Check::EventAuthority("RewardManagement"),
     ),
     ("initialize_pool", Check::EventAuthority("CreatePool")),
