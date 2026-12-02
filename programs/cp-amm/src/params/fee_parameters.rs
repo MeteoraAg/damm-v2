@@ -169,9 +169,9 @@ impl DynamicFeeParameters {
             PoolError::InvalidInput
         );
 
-        // reduction factor decide the decay rate of variable fee, max reduction_factor is MAX_BASIS_POINT = 100% reduction
+        // reduction factor is the share of volatility kept on decay, MAX_BASIS_POINT would keep 100% and never decay
         require!(
-            self.reduction_factor <= MAX_BASIS_POINT,
+            self.reduction_factor < MAX_BASIS_POINT,
             PoolError::InvalidInput
         );
 
