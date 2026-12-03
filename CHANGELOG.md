@@ -46,6 +46,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed the operator endpoint `fix_config_fee_params`. Every config on mainnet and devnet with invalid base fee parameters has already been fixed, so the endpoint is no longer needed.
 - Removed the operator endpoint `fix_pool_layout_version`. Endpoints `add_liquidity`, `remove_liquidity`, `swap` and `swap2` no longer upgrade a pool from `layout_version` 0 to 1 before running. Every pool on mainnet and devnet is already on `layout_version` 1, so this endpoint is no longer needed.
 
+### Fixed
+
+- Operator endpoint `update_reward_duration` returns `RewardUninitialized` instead of `RewardInitialized` when the reward is not initialized.
+- Endpoint `fund_reward` returns `InvalidFunder` instead of `InvalidAdmin` when the signer is not the reward funder.
+
 ### Breaking Changes
 
 - On mainnet, the Squads multisig `3YyYuJDv6nxq94DLioHnh6dizBDy5vjhnbipUTNU4z6r` replaces the admin keys `5unTfT2kssBuNvHPY6LbJfJpLqEcdMxGYLWHwShaeTLi` and `DHLXnJdACTY83yKwnUkeoDjqi4QBbsYGa1v8tJL76ViX`. On devnet, the admin key `5unTfT2kssBuNvHPY6LbJfJpLqEcdMxGYLWHwShaeTLi` is removed, leaving `DHLXnJdACTY83yKwnUkeoDjqi4QBbsYGa1v8tJL76ViX` as the only admin. Admin endpoints signed by a removed key now fail.
