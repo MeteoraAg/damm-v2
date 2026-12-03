@@ -76,6 +76,7 @@ ignore = [
     #{ crate = "a-crate-that-is-yanked@0.1.1", reason = "you can specify why you are ignoring the yanked crate" },
     { id = "RUSTSEC-2025-0141", reason = "bincode is unmaintained, no fix. Pulled in by anchor-lang, waiting for upstream to replace it" },
     { id = "RUSTSEC-2026-0220", reason = "ruint shift overflow flags, fixed in 1.20.0, which needs rustc 1.90. The program is built with platform-tools v1.52 (rustc 1.89), anchor 1.0.2's default. The bug is a wrong overflow flag; shifted values are correct. mul_shr/mul_shr_256 discard the overflowing_shr flag. checked_shl/safe_shl shift u128 values by 64 or 128 bits in a U256, which cannot overflow, and sqrt_u256 shifts 1 by at most 255 bits" },
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1.3 (fixed in 5.1.0, a major bump): solana-address, solana-curve25519 and solana-zk-sdk require ^4.1.3, and only off-chain (`cfg(not(target_os = \"solana\"))`), so the program doesn't link it. 4.x only builds the affected AVX-512 backend with a nightly rustc, and rust-toolchain.toml pins stable 1.95.0" },
 ]
 # If this is true, then cargo deny will use the git executable to fetch advisory database.
 # If this is false, then it uses a built-in git library.
