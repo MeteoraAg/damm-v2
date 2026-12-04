@@ -45,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On mainnet, the Squads multisig `3YyYuJDv6nxq94DLioHnh6dizBDy5vjhnbipUTNU4z6r` replaces the admin keys `5unTfT2kssBuNvHPY6LbJfJpLqEcdMxGYLWHwShaeTLi` and `DHLXnJdACTY83yKwnUkeoDjqi4QBbsYGa1v8tJL76ViX`. On devnet, the admin key `5unTfT2kssBuNvHPY6LbJfJpLqEcdMxGYLWHwShaeTLi` is removed, leaving `DHLXnJdACTY83yKwnUkeoDjqi4QBbsYGa1v8tJL76ViX` as the only admin. Admin endpoints signed by a removed key now fail.
 - Endpoint `close_operator_account` requires `rent_receiver` to be the admin and returns `InvalidRentReceiver` otherwise. Previously any `rent_receiver` was accepted.
 - `create_token_badge` now always fails with the new `DeprecatedEndpoint` error.
+- Endpoints `create_config`, `initialize_customizable_pool`, `initialize_pool_with_dynamic_config` and `update_pool_fees` reject a dynamic fee `reduction_factor` of 10,000 (100%) with `InvalidInput`: it must be in `[0, 9999]`. Previously 10,000 was accepted and kept the whole volatility on every decay, so the dynamic fee never decayed for as long as the pool was swapped at least once every `decay_period`.
 
 ## cp_amm [0.2.5] [#PR 229](https://github.com/MeteoraAg/damm-v2/pull/229)
 
