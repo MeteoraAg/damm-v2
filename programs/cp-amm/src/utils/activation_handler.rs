@@ -89,7 +89,7 @@ impl ActivationHandler {
     /// last join pool from alpha-vault
     pub fn get_last_join_point(&self) -> Result<u64> {
         let pre_activation_start_point = self.get_pre_activation_start_point()?;
-        // alpha_vault_timing::SLOT_BUFFER / 12 or TIME_BUFFER / 12, same as alpha vault
+        // alpha_vault_slot_timing::SLOT_BUFFER / 12 or TIME_BUFFER / 12, same as alpha vault
         let last_join_point =
             pre_activation_start_point.safe_sub(self.buffer_duration.safe_div(12)?)?;
         Ok(last_join_point)
