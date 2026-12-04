@@ -57,11 +57,13 @@ impl ActivationHandler {
         Ok((curr_point, max_vesting_duration))
     }
 
-    pub fn get_current_point_and_buffer_duration(activation_type: u8) -> Result<(u64, u64)> {
+    pub fn get_current_point_and_alpha_vault_buffer_duration(
+        activation_type: u8,
+    ) -> Result<(u64, u64)> {
         let activation_type = ActivationType::try_from(activation_type)
             .map_err(|_| PoolError::InvalidActivationType)?;
         let (curr_point, buffer_duration) = match activation_type {
-            ActivationType::Slot => (Clock::get()?.slot, SLOT_BUFFER),
+            ActivationType::Slot => (Clock::get()?.slot, alpha_vault_slot_timing::SLOT_BUFFER),
             ActivationType::Timestamp => (Clock::get()?.unix_timestamp as u64, TIME_BUFFER),
         };
         Ok((curr_point, buffer_duration))
@@ -87,8 +89,9 @@ impl ActivationHandler {
     /// last join pool from alpha-vault
     pub fn get_last_join_point(&self) -> Result<u64> {
         let pre_activation_start_point = self.get_pre_activation_start_point()?;
+        // alpha_vault_slot_timing::SLOT_BUFFER / 12 or TIME_BUFFER / 12, same as alpha vault
         let last_join_point =
-            pre_activation_start_point.safe_sub(self.buffer_duration.safe_div(12)?)?; // 5 minutes
+            pre_activation_start_point.safe_sub(self.buffer_duration.safe_div(12)?)?;
         Ok(last_join_point)
     }
 }

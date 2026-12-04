@@ -53,7 +53,7 @@ pub const SPLIT_POSITION_DENOMINATOR: u32 = 1_000_000_000; // 1b
 
 pub mod activation {
     #[cfg(not(feature = "local"))]
-    pub const SLOT_BUFFER: u64 = 9000; // 1 slot = 400 mls => 1 hour
+    pub const SLOT_BUFFER: u64 = 18000; // 1 slot, approx 200ms => 1 hour
     #[cfg(feature = "local")]
     pub const SLOT_BUFFER: u64 = 5;
 
@@ -74,16 +74,17 @@ pub mod activation {
 
     pub const MAX_VESTING_SLOT_DURATION: u64 = SLOT_BUFFER * 24 * 365 * 10; // 10 years
     pub const MAX_VESTING_TIME_DURATION: u64 = TIME_BUFFER * 24 * 365 * 10; // 10 years
+    pub const LAST_JOIN_TIME_BUFFER: u64 = TIME_BUFFER / 12; // 5 minutes
 
-    pub const FIVE_MINUTES_SLOT_BUFFER: u64 = SLOT_BUFFER / 12; // 5 minutes
+    // Alpha vault keeps its own copy of these slot counts. Change them only together with alpha vault.
+    pub mod alpha_vault_slot_timing {
+        #[cfg(not(feature = "local"))]
+        pub const SLOT_BUFFER: u64 = 9000;
+        #[cfg(feature = "local")]
+        pub const SLOT_BUFFER: u64 = 5;
 
-    pub const FIVE_MINUTES_TIME_BUFFER: u64 = TIME_BUFFER / 12; // 5 minutes
-
-    pub const MAX_FEE_CURVE_TIME_DURATION: u64 = 3600 * 24; // 1 day
-    pub const MAX_FEE_CURVE_SLOT_DURATION: u64 = 9000 * 24; // 1 day
-
-    pub const MAX_HIGH_TAX_TIME_DURATION: u64 = TIME_BUFFER / 6; // 10 minutes
-    pub const MAX_HIGH_TAX_SLOT_DURATION: u64 = SLOT_BUFFER / 6; // 10 minutes
+        pub const LAST_JOIN_SLOT_BUFFER: u64 = SLOT_BUFFER / 12; // 750 slots
+    }
 }
 
 /// Store constants related to fees
