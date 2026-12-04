@@ -52,7 +52,7 @@ pub fn handle_refresh_vesting<'info>(ctx: Context<'info, RefreshVestingCtx<'info
     let pool = ctx.accounts.pool.load()?;
 
     let (current_point, _) =
-        ActivationHandler::get_current_point_and_buffer_duration(pool.activation_type)?;
+        ActivationHandler::get_current_point_and_alpha_vault_buffer_duration(pool.activation_type)?;
 
     let mut position = ctx.accounts.position.load_mut()?;
     position.refresh_inner_vesting(current_point)?;

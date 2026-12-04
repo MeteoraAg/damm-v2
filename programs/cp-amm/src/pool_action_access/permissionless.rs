@@ -1,10 +1,10 @@
 use anchor_lang::prelude::*;
 
 use crate::{
-    constants::activation::{SLOT_BUFFER, TIME_BUFFER},
+    activation_handler::ActivationHandler,
     safe_math::SafeMath,
     state::{Pool, PoolStatus},
-    PoolError, {ActivationType, PoolActionAccess},
+    PoolActionAccess,
 };
 
 pub struct PermissionlessActionAccess {
@@ -17,12 +17,10 @@ pub struct PermissionlessActionAccess {
 
 impl PermissionlessActionAccess {
     pub fn new(pool: &Pool) -> Result<Self> {
-        let activation_type = ActivationType::try_from(pool.activation_type)
-            .map_err(|_| PoolError::InvalidActivationType)?;
-        let (current_point, buffer_time) = match activation_type {
-            ActivationType::Slot => (Clock::get()?.slot, SLOT_BUFFER),
-            ActivationType::Timestamp => (Clock::get()?.unix_timestamp as u64, TIME_BUFFER),
-        };
+        let (current_point, buffer_time) =
+            ActivationHandler::get_current_point_and_alpha_vault_buffer_duration(
+                pool.activation_type,
+            )?;
         let pre_activation_point = if pool.activation_point >= buffer_time {
             pool.activation_point.safe_sub(buffer_time)?
         } else {
