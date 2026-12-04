@@ -28,6 +28,7 @@ pub struct RefreshVestingCtx<'info> {
     pub position_nft_account: Box<InterfaceAccount<'info, TokenAccount>>,
 
     /// CHECK: owner of position
+    #[account(mut)]
     pub owner: UncheckedAccount<'info>,
 }
 
