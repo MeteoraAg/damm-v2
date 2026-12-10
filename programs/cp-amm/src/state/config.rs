@@ -252,10 +252,10 @@ pub fn get_timing_constraint_by_activation_type(
     match activation_type {
         ActivationType::Slot => TimingConstraint {
             current_point: clock.slot,
-            min_activation_duration: alpha_vault_slot_timing::SLOT_BUFFER,
+            min_activation_duration: SLOT_BUFFER,
             max_activation_duration: MAX_ACTIVATION_SLOT_DURATION,
-            pre_activation_swap_duration: alpha_vault_slot_timing::SLOT_BUFFER,
-            last_join_buffer: alpha_vault_slot_timing::LAST_JOIN_SLOT_BUFFER,
+            pre_activation_swap_duration: SLOT_BUFFER,
+            last_join_buffer: LAST_JOIN_SLOT_BUFFER,
         },
         ActivationType::Timestamp => TimingConstraint {
             current_point: clock.unix_timestamp as u64,

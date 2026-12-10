@@ -18,9 +18,7 @@ pub struct PermissionlessActionAccess {
 impl PermissionlessActionAccess {
     pub fn new(pool: &Pool) -> Result<Self> {
         let (current_point, buffer_time) =
-            ActivationHandler::get_current_point_and_alpha_vault_buffer_duration(
-                pool.activation_type,
-            )?;
+            ActivationHandler::get_current_point_and_buffer_duration(pool.activation_type)?;
         let pre_activation_point = if pool.activation_point >= buffer_time {
             pool.activation_point.safe_sub(buffer_time)?
         } else {

@@ -74,17 +74,8 @@ pub mod activation {
 
     pub const MAX_VESTING_SLOT_DURATION: u64 = SLOT_BUFFER * 24 * 365 * 10; // 10 years
     pub const MAX_VESTING_TIME_DURATION: u64 = TIME_BUFFER * 24 * 365 * 10; // 10 years
+    pub const LAST_JOIN_SLOT_BUFFER: u64 = SLOT_BUFFER / 12; // 5 minutes
     pub const LAST_JOIN_TIME_BUFFER: u64 = TIME_BUFFER / 12; // 5 minutes
-
-    // Alpha vault keeps its own copy of these slot counts. Change them only together with alpha vault.
-    pub mod alpha_vault_slot_timing {
-        #[cfg(not(feature = "local"))]
-        pub const SLOT_BUFFER: u64 = 9000;
-        #[cfg(feature = "local")]
-        pub const SLOT_BUFFER: u64 = 5;
-
-        pub const LAST_JOIN_SLOT_BUFFER: u64 = SLOT_BUFFER / 12; // 750 slots
-    }
 }
 
 /// Store constants related to fees
