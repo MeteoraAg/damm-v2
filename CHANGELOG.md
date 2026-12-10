@@ -57,7 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Endpoint `close_operator_account` requires `rent_receiver` to be the admin and returns `InvalidRentReceiver` otherwise. Previously any `rent_receiver` was accepted.
 - `create_token_badge` now always fails with the new `DeprecatedEndpoint` error.
 - For pools with `ActivationType::Slot` and an alpha vault, endpoints `initialize_pool`, `initialize_customizable_pool` and `initialize_pool_with_dynamic_config` require an `activation_point` at least 21,000 slots ahead. Previously the minimum was 10,500 slots.
-- For pools with `ActivationType::Slot`, endpoints `swap` and `swap2` accept swaps from the pool's alpha vault starting 18,000 slots before `activation_point`. Previously the alpha vault could swap starting 9,000 slots before `activation_point`. The alpha vault program still uses 9,000 slots for its own deposit and buying times.
+- For pools with `ActivationType::Slot`, endpoints `swap` and `swap2` accept swaps from the pool's alpha vault starting 18,000 slots before `activation_point`. Previously the alpha vault could swap starting 9,000 slots before `activation_point`. This also applies to pools created before the upgrade that have not activated yet. The alpha vault program still uses 9,000 slots for its own deposit and buying times.
 
 ## cp_amm [0.2.5] [#PR 229](https://github.com/MeteoraAg/damm-v2/pull/229)
 
