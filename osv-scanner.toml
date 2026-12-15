@@ -58,6 +58,10 @@ id = "GHSA-qxr8-q827-836c"
 reason = "glob 13.0.7 (dev, pinned by mocha 12, fixed in 14.0.6): the advisory is in the `ignore` option, mocha never passes one to glob"
 
 [[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+reason = "glob 13.0.7 (dev, pinned by mocha 12, fixed in 14.0.6): the advisory is in the `ignore` option, mocha never passes one to glob"
+
+[[IgnoredVulns]]
 id = "GHSA-c859-jr93-m5j4"
 reason = "minimatch 10.2.6 (dev, pinned by mocha 12 and glob 13, fixed in 11.0.8): the advisory is in `minimatch.escape()`, which neither mocha nor glob calls"
 

@@ -237,8 +237,6 @@ pub struct TimingConstraint {
     pub max_activation_duration: u64,
     pub pre_activation_swap_duration: u64,
     pub last_join_buffer: u64,
-    pub max_fee_curve_duration: u64,
-    pub max_high_tax_duration: u64,
 }
 
 impl TimingConstraint {
@@ -257,18 +255,14 @@ pub fn get_timing_constraint_by_activation_type(
             min_activation_duration: SLOT_BUFFER,
             max_activation_duration: MAX_ACTIVATION_SLOT_DURATION,
             pre_activation_swap_duration: SLOT_BUFFER,
-            last_join_buffer: FIVE_MINUTES_SLOT_BUFFER,
-            max_fee_curve_duration: MAX_FEE_CURVE_SLOT_DURATION,
-            max_high_tax_duration: MAX_HIGH_TAX_SLOT_DURATION,
+            last_join_buffer: LAST_JOIN_SLOT_BUFFER,
         },
         ActivationType::Timestamp => TimingConstraint {
             current_point: clock.unix_timestamp as u64,
             min_activation_duration: TIME_BUFFER,
             max_activation_duration: MAX_ACTIVATION_TIME_DURATION,
             pre_activation_swap_duration: TIME_BUFFER,
-            last_join_buffer: FIVE_MINUTES_TIME_BUFFER,
-            max_fee_curve_duration: MAX_FEE_CURVE_TIME_DURATION,
-            max_high_tax_duration: MAX_HIGH_TAX_TIME_DURATION,
+            last_join_buffer: LAST_JOIN_TIME_BUFFER,
         },
     }
 }
