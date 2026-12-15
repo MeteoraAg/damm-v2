@@ -50,6 +50,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - For pools with `ActivationType::Slot`, endpoints `initialize_pool`, `initialize_customizable_pool` and `initialize_pool_with_dynamic_config` accept an `activation_point` up to 13,392,000 slots (31 days) ahead instead of 6,696,000 slots.
 - For pools with `ActivationType::Slot`, endpoints `lock_position` and `lock_inner_position` accept vesting schedules up to 1,576,800,000 slots (10 years) instead of 788,400,000 slots.
+- Operator endpoint `update_reward_duration` returns `RewardUninitialized` instead of `RewardInitialized` when the reward is not initialized.
+- Endpoint `fund_reward` returns `InvalidFunder` instead of `InvalidAdmin` when the signer is not the reward funder.
 
 ### Breaking Changes
 
@@ -58,6 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `create_token_badge` now always fails with the new `DeprecatedEndpoint` error.
 - For pools with `ActivationType::Slot` and an alpha vault, endpoints `initialize_pool`, `initialize_customizable_pool` and `initialize_pool_with_dynamic_config` require an `activation_point` at least 21,000 slots ahead. Previously the minimum was 10,500 slots.
 - For pools with `ActivationType::Slot`, endpoints `swap` and `swap2` accept swaps from the pool's alpha vault starting 18,000 slots before `activation_point`. Previously the alpha vault could swap starting 9,000 slots before `activation_point`. This also applies to pools created before the upgrade that have not activated yet. The alpha vault program still uses 9,000 slots for its own deposit and buying times.
+- Endpoint `refresh_vesting` requires `owner` to be writable. Previously, `owner` could be passed read-only, but the endpoint then failed when it closed a fully released vesting account and transferred its rent to `owner`.
 
 ## cp_amm [0.2.5] [#PR 229](https://github.com/MeteoraAg/damm-v2/pull/229)
 
