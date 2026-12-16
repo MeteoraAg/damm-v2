@@ -55,28 +55,16 @@ reason = "diff 3.5.0 (dev, pinned by ts-mocha 10 > ts-node 7): ts-node only call
 
 [[IgnoredVulns]]
 id = "GHSA-qxr8-q827-836c"
-reason = "glob 13.0.7 (dev, pinned by mocha 12, fixed in 14.0.6): the advisory is in the `ignore` option, mocha never passes one to glob"
+reason = "glob 13.0.7 (dev, pinned by mocha 12, fixed in 14): only `ignore` patterns lack the brace expansion limit, mocha never passes `ignore` to glob, `--exclude` goes through minimatch"
 
 [[IgnoredVulns]]
 id = "GHSA-c6wh-w8c3-cv3g"
 reason = "glob 13.0.7 (dev, pinned by mocha 12, fixed in 14.0.6): the advisory is in the `ignore` option, mocha never passes one to glob"
 
 [[IgnoredVulns]]
-id = "GHSA-c859-jr93-m5j4"
-reason = "minimatch 10.2.6 (dev, pinned by mocha 12 and glob 13, fixed in 11.0.8): the advisory is in `minimatch.escape()`, which neither mocha nor glob calls"
-
-[[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
 reason = "minimatch 10.2.6 (dev, pinned by mocha 12 and glob 13): needs an attacker controlled pattern and `optimizationLevel` >= 2, mocha only matches the repo's own globs with the default level"
 
 [[IgnoredVulns]]
-id = "GHSA-96hv-2xvq-fx4p"
-reason = "ws 7.5.10 / 8.18.3 (fixed in 7.5.13 / 8.19.0; 8.22.1 is after the 2026-10-29 cutoff). @solana/web3.js and rpc-websockets only open sockets to the configured RPC URL"
-
-[[IgnoredVulns]]
-id = "GHSA-58qx-3vcg-4xpx"
-reason = "ws 8.18.3 (fixed in 8.19.0; 8.22.1 is after the 2026-10-29 cutoff). rpc-websockets only opens sockets to the configured RPC URL"
-
-[[IgnoredVulns]]
-id = "GHSA-37g9-w4hg-h9qr"
-reason = "ws 7.5.10 / 8.18.3 / 8.22.0 (fixed in 7.5.14 / 8.23.0): jayson and rpc-websockets pin 7.5.10 and 8.18.3 exactly. Those and @solana/kit (dev, 8.22.0) only open sockets to the configured RPC URL, and the advisory needs a malicious peer, here the RPC server"
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch 10.2.6 (dev, pinned by mocha 12 and glob 13, fixed in 11): the advisory is in `minimatch.escape()`, which mocha never calls"
