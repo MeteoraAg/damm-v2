@@ -116,10 +116,18 @@ exceptions = [
     # Each entry is the crate and version constraint, and its specific allow
     # list
     #{ allow = ["Zlib"], crate = "adler32" },
-    { allow = ["LicenseRef-Meteora-Noncommercial"], crate = "cp-amm" },
-    { allow = ["LicenseRef-Meteora-Noncommercial"], crate = "derive-variant-count" },
-    { allow = ["LicenseRef-Meteora-Noncommercial"], crate = "rust-sdk" },
-    { allow = ["LicenseRef-Meteora-Noncommercial"], crate = "access-registry" },
+    { allow = [
+        "LicenseRef-Meteora-Noncommercial",
+    ], crate = "cp-amm" },
+    { allow = [
+        "LicenseRef-Meteora-Noncommercial",
+    ], crate = "derive-variant-count" },
+    { allow = [
+        "LicenseRef-Meteora-Noncommercial",
+    ], crate = "rust-sdk" },
+    { allow = [
+        "LicenseRef-Meteora-Noncommercial",
+    ], crate = "access-registry" },
 ]
 
 # damm-v2 crates have no `license` field, the repo is under its own license.md

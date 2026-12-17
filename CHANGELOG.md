@@ -9,23 +9,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added operator endpoint `zero_pool_rate_limiter` for operators with the `FixPool` permission. It sets `reference_amount`, `max_limiter_duration`, `max_fee_bps` and `fee_increment_bps` to zero on a pool with `BaseFeeMode::RateLimiter` and leaves `cliff_fee_numerator` unchanged.
 - Global circuit breaker, stored in the event authority (PDA `["__event_authority"]`), which also signs the event CPIs. Its `disabled_actions` bitmask disables groups of user endpoints (`ActionGroup`): `Swap`, `AddLiquidity`, `RemoveLiquidity`, `ClaimFee`, `ClaimReward`, `PositionManagement`, `RewardManagement` and `CreatePool`. A disabled endpoint fails with the new `ActionDisabled` error. Endpoints that only an admin or an operator can call are never disabled. Unlike a pool's status, it can also disable exits (`RemoveLiquidity`)
   - New operator endpoint `initialize_circuit_breaker`, which turns the event authority into a program account holding the circuit breaker with the given `disabled_actions` and emits the new `EvtInitializeCircuitBreaker` event. It fails with `InvalidParameters` when `disabled_actions` is zero, because the operator can simply close the circuit breaker to enable every action. It requires the new `OperatorPermission::CircuitBreaker`. Every action is enabled until `initialize_circuit_breaker` runs
   - New operator endpoint `close_circuit_breaker`, which closes the circuit breaker, sends its rent to `rent_receiver` and emits the new `EvtCloseCircuitBreaker` event. Every action is then enabled until `initialize_circuit_breaker` runs again, and the event authority still signs the event CPIs. It requires `OperatorPermission::CircuitBreaker`. To change `disabled_actions`, the operator closes the circuit breaker and initializes it again, which can be done in one transaction.
 
 ### Changed
 
+- Endpoints `swap`, `swap2`, `create_position`, `add_liquidity`, `remove_liquidity`, `remove_all_liquidity`, `close_position`, `claim_position_fee`, `lock_position`, `lock_inner_position`, `permanent_lock_position`, `split_position`, `split_position2`, `update_delegate_permission`, `claim_reward`, `withdraw_ineligible_reward`, `withdraw_dead_liquidity_reward`, `initialize_reward`, `fund_reward`, `update_reward_funder`, `update_reward_duration`, `initialize_pool`, `initialize_pool_with_dynamic_config` and `initialize_customizable_pool` check the circuit breaker, with no change to their accounts, and fail with `ActionDisabled` when their action group is disabled.
+- Endpoints `refresh_vesting` and `claim_protocol_fee2` check the circuit breaker when the first two remaining accounts are the event authority and the program ID, in that order, before their other remaining accounts. For any other remaining accounts, the endpoints skip the check and read every remaining account as before.
+- Note that passing `event_authority` and `program` to these endpoints is optional in this version, so a client built before the circuit breaker keeps working without the check. A future version will require both accounts on these endpoints, so every client must update to pass them. The two accounts make the transaction larger, so a legacy transaction that is close to the size limit without an address lookup table can exceed it. Such a transaction can be sent as a v1 transaction instead, which allows a larger size than the 1232 bytes of a legacy transaction.
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+### Breaking Changes
+
+- Endpoints `create_config`, `initialize_customizable_pool`, `initialize_pool_with_dynamic_config` and `update_pool_fees` reject a dynamic fee `reduction_factor` of 10,000 (100%) with `InvalidInput`: it must be in `[0, 9999]`. Previously 10,000 was accepted and kept the whole volatility on every decay, so the dynamic fee never decayed for as long as the pool was swapped at least once every `decay_period`.
+
+## cp_amm [0.2.6]
+
+### Added
+
+- Added operator endpoint `zero_pool_rate_limiter` for operators with the `FixPool` permission. It sets `reference_amount`, `max_limiter_duration`, `max_fee_bps` and `fee_increment_bps` to zero on a pool with `BaseFeeMode::RateLimiter` and leaves `cliff_fee_numerator` unchanged.
+
+### Changed
+
 - Update to anchor 1.2.1 and solana 4.1.2
 - Enabled Anchor's `legacy_idl` option so the legacy on-chain IDL can be kept up to date.
-- Removed the rate limiter logic from pools with `BaseFeeMode::RateLimiter`. Endpoints `swap` and `swap2` charge `cliff_fee_numerator` as a flat base fee, allow several swaps to the same pool in one transaction, and no longer require the instruction sysvar account. Swaps on existing pools behave the same as before, because every rate limiter window had already ended. No pool can be created with `BaseFeeMode::RateLimiter` since 0.2.3, a pool's `activation_point` is at most 31 days / 6,696,000 slots after its creation, and `max_limiter_duration` is at most 12 hours / 108,000 slots.
+- Removed the rate limiter logic from pools with `BaseFeeMode::RateLimiter`. Endpoints `swap` and `swap2` charge `cliff_fee_numerator` as a flat base fee, allow several swaps to the same pool in one transaction, and no longer require the instruction sysvar account. Swaps on existing pools behave the same as before, because every rate limiter window had already ended. No pool can be created with `BaseFeeMode::RateLimiter` since 0.2.3. Every pool created with it before then has an `activation_point` at most 31 days / 6,696,000 slots after its creation and a `max_limiter_duration` of at most 12 hours / 108,000 slots.
 - Operator endpoint `update_pool_fees` accepts a new `cliff_fee_numerator` from 0.01% to 10% for pools with `BaseFeeMode::RateLimiter`, regardless of the pool's `max_fee_bps`. This behaviour matches the other fee modes.
 - Operator endpoint `fix_pool_fee_params` now accepts a pool whose fee scheduler is still running when the pool's min and max base fee numerators are equal, since such a pool charges the same base fee at every point in time.
 - Endpoint `close_operator_account` now accepts the whitelisted address of the operator account as `signer`, in addition to an admin.
 - Clients should pass the access-registry `TokenBadge` (PDA `["token_badge", token_mint]` under `regUFehW9oycnaV2auYyfqyYjKG1W1uLNT7rtUeemQr`) to `initialize_pool`, `initialize_pool_with_dynamic_config`, `initialize_customizable_pool` and `initialize_reward`. The legacy cp-amm token badge is still accepted during the transition and will stop working once support for it is removed.
-- Endpoints `swap`, `swap2`, `create_position`, `add_liquidity`, `remove_liquidity`, `remove_all_liquidity`, `close_position`, `claim_position_fee`, `lock_position`, `lock_inner_position`, `permanent_lock_position`, `split_position`, `split_position2`, `update_delegate_permission`, `claim_reward`, `withdraw_ineligible_reward`, `withdraw_dead_liquidity_reward`, `initialize_reward`, `fund_reward`, `update_reward_funder`, `update_reward_duration`, `initialize_pool`, `initialize_pool_with_dynamic_config` and `initialize_customizable_pool` check the circuit breaker, with no change to their accounts, and fail with `ActionDisabled` when their action group is disabled.
-- Endpoints `refresh_vesting` and `claim_protocol_fee2` check the circuit breaker when the first two remaining accounts are the event authority and the program ID, in that order, before their other remaining accounts. For any other remaining accounts, the endpoints skip the check and read every remaining account as before.
-- Note that passing `event_authority` and `program` to these endpoints is optional in this version, so a client built before the circuit breaker keeps working without the check. A future version will require both accounts on these endpoints, so every client must update to pass them. The two accounts make the transaction larger, so a legacy transaction that is close to the size limit without an address lookup table can exceed it. Such a transaction can be sent as a v1 transaction instead, which allows a larger size than the 1232 bytes of a legacy transaction.
 
 ### Deprecated
 
@@ -38,14 +58,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-### Security
+- Operator endpoint `update_reward_duration` returns `RewardUninitialized` instead of `RewardInitialized` when the reward is not initialized.
+- Endpoint `fund_reward` returns `InvalidFunder` instead of `InvalidAdmin` when the signer is not the reward funder.
 
 ### Breaking Changes
 
 - On mainnet, the Squads multisig `3YyYuJDv6nxq94DLioHnh6dizBDy5vjhnbipUTNU4z6r` replaces the admin keys `5unTfT2kssBuNvHPY6LbJfJpLqEcdMxGYLWHwShaeTLi` and `DHLXnJdACTY83yKwnUkeoDjqi4QBbsYGa1v8tJL76ViX`. On devnet, the admin key `5unTfT2kssBuNvHPY6LbJfJpLqEcdMxGYLWHwShaeTLi` is removed, leaving `DHLXnJdACTY83yKwnUkeoDjqi4QBbsYGa1v8tJL76ViX` as the only admin. Admin endpoints signed by a removed key now fail.
 - Endpoint `close_operator_account` requires `rent_receiver` to be the admin and returns `InvalidRentReceiver` otherwise. Previously any `rent_receiver` was accepted.
 - `create_token_badge` now always fails with the new `DeprecatedEndpoint` error.
-- Endpoints `create_config`, `initialize_customizable_pool`, `initialize_pool_with_dynamic_config` and `update_pool_fees` reject a dynamic fee `reduction_factor` of 10,000 (100%) with `InvalidInput`: it must be in `[0, 9999]`. Previously 10,000 was accepted and kept the whole volatility on every decay, so the dynamic fee never decayed for as long as the pool was swapped at least once every `decay_period`.
+- Endpoint `refresh_vesting` requires `owner` to be writable. Previously, `owner` could be passed read-only, but the endpoint then failed when it closed a fully released vesting account and transferred its rent to `owner`.
+- Adjusted the assumed slot time from 400ms to 200ms. Every slot-based limit is doubled so that it keeps its intended length in time. For pools with `ActivationType::Slot`:
+  - Endpoints `initialize_pool`, `initialize_customizable_pool` and `initialize_pool_with_dynamic_config` accept an `activation_point` up to 13,392,000 slots (31 days) ahead, and require it to be at least 21,000 slots (70 minutes) ahead when the pool has an alpha vault. Previously the maximum was 6,696,000 slots and the minimum was 10,500 slots.
+  - Endpoints `swap` and `swap2` accept swaps from the pool's alpha vault starting 18,000 slots (1 hour) before `activation_point`. Previously alpha vault could swap starting 9,000 slots before `activation_point`. This also applies to pools created before the upgrade that have not activated yet. The alpha vault program still uses 9,000 slots for its own deposit and buying times.
+  - Endpoints `lock_position` and `lock_inner_position` accept vesting schedules up to 1,576,800,000 slots (10 years). Previously the maximum was 788,400,000 slots.
 
 ## cp_amm [0.2.5] [#PR 229](https://github.com/MeteoraAg/damm-v2/pull/229)
 

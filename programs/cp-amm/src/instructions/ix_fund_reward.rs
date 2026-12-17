@@ -44,7 +44,7 @@ impl<'info> FundRewardCtx<'info> {
         );
         require!(
             reward_info.is_valid_funder(self.funder.key()),
-            PoolError::InvalidAdmin
+            PoolError::InvalidFunder
         );
 
         Ok(())
