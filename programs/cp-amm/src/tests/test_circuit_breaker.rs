@@ -78,7 +78,6 @@ const EXPECTED_CHECKS: &[(&str, Check)] = &[
     ("create_dynamic_config", Check::Never),
     ("create_token_badge", Check::Never),
     ("close_config", Check::Never),
-    ("fix_pool_fee_params", Check::Never),
     ("set_pool_status", Check::Never),
     ("close_token_badge", Check::Never),
     ("update_pool_fees", Check::Never),
