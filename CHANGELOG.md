@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- Removed the operator endpoint `fix_pool_fee_params`. Every pool on mainnet and devnet with invalid base fee parameters has already been fixed, so the endpoint is no longer needed.
+
 ### Fixed
 
 ### Security
