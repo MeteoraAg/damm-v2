@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Breaking Changes
 
 - Endpoints `create_config`, `initialize_customizable_pool`, `initialize_pool_with_dynamic_config` and `update_pool_fees` reject a dynamic fee `reduction_factor` of 10,000 (100%) with `InvalidInput`: it must be in `[0, 9999]`. Previously 10,000 was accepted and kept the whole volatility on every decay, so the dynamic fee never decayed for as long as the pool was swapped at least once every `decay_period`.
+- Endpoints `create_config`, `initialize_customizable_pool`, `initialize_pool_with_dynamic_config` and `update_pool_fees` reject a dynamic fee `filter_period` of 0 with `InvalidInput`: it must be in `[1, decay_period - 1]`. Previously 0 was accepted and applied the decay on every swap, including swaps in the same second as a large price move.
 
 ## cp_amm [0.2.6]
 

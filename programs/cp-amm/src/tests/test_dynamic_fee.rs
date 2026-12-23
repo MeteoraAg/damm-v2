@@ -1,4 +1,8 @@
-use crate::{constants::fee::MAX_BASIS_POINT, tests::price_math::get_price_from_id};
+use crate::{
+    constants::{fee::MAX_BASIS_POINT, BIN_STEP_BPS_DEFAULT, BIN_STEP_BPS_U128_DEFAULT},
+    params::fee_parameters::DynamicFeeParameters,
+    tests::price_math::get_price_from_id,
+};
 
 #[derive(Debug, Default)]
 struct DynamicFeeModel {
@@ -172,4 +176,24 @@ fn test_from_price_to_bin_id() {
     }
 
     println!("{:?}", model);
+}
+
+#[test]
+fn test_validate_dynamic_fee_filter_period() {
+    let params = DynamicFeeParameters {
+        bin_step: BIN_STEP_BPS_DEFAULT,
+        bin_step_u128: BIN_STEP_BPS_U128_DEFAULT,
+        filter_period: 1,
+        decay_period: 120,
+        reduction_factor: 5000,
+        max_volatility_accumulator: 14_460_000,
+        variable_fee_control: 956,
+    };
+    assert!(params.validate().is_ok());
+
+    let zero_filter_period_params = DynamicFeeParameters {
+        filter_period: 0,
+        ..params
+    };
+    assert!(zero_filter_period_params.validate().is_err());
 }

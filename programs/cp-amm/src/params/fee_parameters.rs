@@ -163,6 +163,9 @@ impl DynamicFeeParameters {
             PoolError::InvalidInput
         );
 
+        // filter period 0 would update the references and decay the volatility on every swap, even swaps in the same second
+        require!(self.filter_period > 0, PoolError::InvalidInput);
+
         // filter period < t < decay period
         require!(
             self.filter_period < self.decay_period,
